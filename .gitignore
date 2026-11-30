@@ -1,0 +1,14 @@
+# Secrets and local overrides
+.env
+.env.*
+*.key
+*.pem
+*.secret
+*authkey*
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

@@ -1,0 +1,19 @@
+name: lint
+
+# Manual only, on purpose: nothing runs on push or pull request.
+#   gh workflow run lint.yml --ref <ref>
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax check
+        run: bash -n bootstrap.sh
+      - name: ShellCheck
+        run: shellcheck --severity=style bootstrap.sh
